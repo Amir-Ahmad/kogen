@@ -11,17 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       # Install go with action instead of mise due to the caching it provides
       - name: Set up Go
-        uses: actions/setup-go@v6
-
-      - uses: jdx/mise-action@v3
+        uses: actions/setup-go@v7
         with:
-          version: v2025.10.8
+          go-version: '1.27.x'
+
+      - uses: jdx/mise-action@v5
+        with:
+          version: v2026.12.15
           install: true
           install_args: "gotestsum"
           cache: true
@@ -34,17 +36,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       # Install go with action instead of mise due to the caching it provides
       - name: Set up Go
-        uses: actions/setup-go@v6
-
-      - uses: jdx/mise-action@v3
+        uses: actions/setup-go@v7
         with:
-          version: v2025.10.8
+          go-version: '1.27.x'
+
+      - uses: jdx/mise-action@v5
+        with:
+          version: v2026.12.15
           install: true
           install_args: "goreleaser"
           cache: true

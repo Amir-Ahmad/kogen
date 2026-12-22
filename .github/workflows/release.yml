@@ -17,17 +17,19 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       # Install go with action instead of mise due to the caching it provides
       - name: Set up Go
-        uses: actions/setup-go@v6
-
-      - uses: jdx/mise-action@v3
+        uses: actions/setup-go@v7
         with:
-          version: v2025.10.8
+          go-version: '1.27.x'
+
+      - uses: jdx/mise-action@v5
+        with:
+          version: v2026.12.15
           install: true
           install_args: "gotestsum goreleaser"
           cache: true
@@ -37,15 +39,15 @@ jobs:
         run: mise test-all
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
         with:
           platforms: linux/amd64,linux/arm64
 
       - name: Login to GitHub Container Registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
