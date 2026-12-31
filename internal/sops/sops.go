@@ -31,10 +31,8 @@ func Inject(v cue.Value, sopsPath cue.Path, instanceDir, moduleRoot string) (cue
 	if changed {
 		v = v.FillPath(sopsPath, filledSecrets)
 		if err := v.Err(); err != nil {
-			return cue.Value{}, fmt.Errorf(
-				"failed to inject decrypted secrets into cue value: %w",
-				err,
-			)
+			// Filling secrets can expose errors anywhere in the instance.
+			return cue.Value{}, fmt.Errorf("CUE evaluation failed after secret injection: %w", err)
 		}
 	}
 
